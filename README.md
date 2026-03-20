@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # exam_project (дипломный production-проект)
 
 ## Стек
@@ -101,3 +102,6 @@ Google OAuth + API:
 ## Диаграммы
 См. `docs/diagrams.md`.
 
+=======
+"# exam-pis" 
+>>>>>>> 483d1aab3313ea6a514251ad6a75b7136fb2838e
