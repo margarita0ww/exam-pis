@@ -1,0 +1,25 @@
+// Добавить в schema.prisma
+
+model Plant {
+  id           Int        @id @default(autoincrement())
+  species      String     @db.VarChar(255)
+  type         PlantType
+  isEndangered Boolean    @default(false)
+  detectedAt   DateTime   @map("detected_at")
+  latitude     Float
+  longitude    Float
+  zoneId       Int        @map("zone_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  
+  zone         Zone       @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+  
+  @@unique([zoneId, detectedAt, latitude, longitude]) // предотвращаем дубликаты
+  @@map("plants")
+}
+
+enum PlantType {
+  GRASS   // трава
+  SHRUB   // кустарник
+  TREE    // дерево
+}
